@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction - Project Report</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background-color: #f9f9f9;
+        }
+        .page {
+            background-color: #fff;
+            padding: 60px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        h1 {
+            text-align: center;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+            margin-top: 40px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            color: #333;
+        }
+        .highlight {
+            background-color: #eaf2f8;
+            padding: 15px;
+            border-left: 5px solid #3498db;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 0.9em;
+            color: #777;
+        }
+        .metric-box {
+            display: inline-block;
+            background-color: #2ecc71;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+            }
+            .page {
+                box-shadow: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <h1>Heart Disease Prediction Using Machine Learning</h1>
+        
+        <h2>1. Executive Summary</h2>
+        <p>This project aims to predict the likelihood of heart disease using machine learning techniques. By analyzing various health-related parameters, the predictive model aids in early diagnosis, thereby enabling timely medical intervention and potentially saving lives. Heart disease remains one of the leading causes of mortality worldwide, making early and accurate prediction critical.</p>
+
+        <h2>2. Dataset Description</h2>
+        <p>The dataset used for this project comprises 918 records of patients with various physiological characteristics. The data features include:</p>
+        <ul>
+            <li><strong>Age</strong>: Age of the patient in years.</li>
+            <li><strong>Sex</strong>: Male (M) or Female (F).</li>
+            <li><strong>Chest Pain Type (ChestPainType)</strong>: Typical Angina (TA), Atypical Angina (ATA), Non-Anginal Pain (NAP), or Asymptomatic (ASY).</li>
+            <li><strong>Resting Blood Pressure (RestingBP)</strong>: Resting blood pressure in mm Hg.</li>
+            <li><strong>Cholesterol</strong>: Serum cholesterol in mg/dl.</li>
+            <li><strong>Fasting Blood Sugar (FastingBS)</strong>: If FastingBS > 120 mg/dl (1 = true; 0 = false).</li>
+            <li><strong>Resting ECG (RestingECG)</strong>: Normal, ST-T wave abnormality, or Left ventricular hypertrophy.</li>
+            <li><strong>Maximum Heart Rate (MaxHR)</strong>: Maximum heart rate achieved during exercise.</li>
+            <li><strong>Exercise-Induced Angina (ExerciseAngina)</strong>: Yes (Y) or No (N).</li>
+            <li><strong>Oldpeak</strong>: ST depression induced by exercise relative to rest.</li>
+            <li><strong>ST_Slope</strong>: The slope of the peak exercise ST segment (Up, Flat, Down).</li>
+            <li><strong>HeartDisease (Target)</strong>: Presence of heart disease (1) or absence (0).</li>
+        </ul>
+
+        <h2>3. Data Preprocessing & Methodology</h2>
+        <p>The raw dataset was preprocessed before feeding it into the machine learning models. The preprocessing steps included:</p>
+        <ol>
+            <li><strong>Categorical Encoding:</strong> Machine learning models require numerical input. The <code>LabelEncoder</code> from Scikit-Learn was used to transform categorical variables (<code>Sex</code>, <code>ChestPainType</code>, <code>RestingECG</code>, <code>ExerciseAngina</code>, <code>ST_Slope</code>) into numerical formats.</li>
+            <li><strong>Data Splitting:</strong> The dataset was divided into feature variables (X) and the target variable (y). It was then split into a training set (80%) and a testing set (20%) using <code>train_test_split</code> to ensure unbiased evaluation.</li>
+        </ol>
+
+        <h2>4. Model Training and Hyperparameter Tuning</h2>
+        <p>The primary algorithm used for this prediction task was the <strong>Random Forest Classifier</strong>, known for its robustness and high accuracy in classification tasks.</p>
+        
+        <p>To optimize the performance, Hyperparameter Tuning was conducted using <code>RandomizedSearchCV</code> with 5-fold Cross Validation. The parameter grid searched through multiple combinations of:</p>
+        <ul>
+            <li>Number of trees in the forest (<code>n_estimators</code>)</li>
+            <li>Maximum depth of the trees (<code>max_depth</code>)</li>
+            <li>Minimum number of samples required to split an internal node (<code>min_samples_split</code>)</li>
+            <li>Minimum number of samples required to be at a leaf node (<code>min_samples_leaf</code>)</li>
+            <li>Number of features to consider at every split (<code>max_features</code>)</li>
+            <li>Method of selecting samples for training each tree (<code>bootstrap</code>)</li>
+        </ul>
+
+        <h2>5. Results and Best Parameters</h2>
+        <p>The randomized search successfully identified the most optimal parameters for the Random Forest Model:</p>
+        <table>
+            <tr>
+                <th>Parameter</th>
+                <th>Optimal Value</th>
+            </tr>
+            <tr>
+                <td>n_estimators</td>
+                <td>200</td>
+            </tr>
+            <tr>
+                <td>min_samples_split</td>
+                <td>10</td>
+            </tr>
+            <tr>
+                <td>min_samples_leaf</td>
+                <td>1</td>
+            </tr>
+            <tr>
+                <td>max_features</td>
+                <td>'sqrt'</td>
+            </tr>
+            <tr>
+                <td>max_depth</td>
+                <td>40</td>
+            </tr>
+            <tr>
+                <td>bootstrap</td>
+                <td>True</td>
+            </tr>
+        </table>
+
+        <div class="highlight">
+            <h3>Model Performance on Test Data</h3>
+            <p>After training the model with the optimized hyperparameters, the model was evaluated on the unseen test dataset. The model achieved an outstanding predictive accuracy.</p>
+            <div style="text-align: center; margin-top: 15px;">
+                <div class="metric-box">Test Accuracy: 89.13%</div>
+            </div>
+        </div>
+
+        <h2>6. Conclusion and Future Scope</h2>
+        <p>The Machine Learning model developed in this project successfully demonstrates a high capacity to predict heart disease based on routine medical metrics, achieving an accuracy of ~89.1%. The final model has been serialized and saved as <code>heart-preds.pkl</code> for future use in production environments or web applications.</p>
+        
+        <p><strong>Future Improvements:</strong></p>
+        <ul>
+            <li>Integration into an interactive web application (e.g., using Streamlit or Flask) allowing doctors to input patient data and receive instant predictions.</li>
+            <li>Expanding the dataset to include a wider demographic to improve model generalizability.</li>
+            <li>Exploring advanced ensemble methods or deep learning (Neural Networks) to potentially increase the prediction accuracy further.</li>
+        </ul>
+
+        <div class="footer">
+            <p>Prepared for: Mini-Project Presentation & Documentation</p>
+            <p>Prepared by : HANAMANTH .DK and PAVAN KUMAR </p>
+        </div>
+    </div>
+</body>
+</html>
